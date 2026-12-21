@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build your own Reel Room</title>
+<meta name="description" content="The prompt to build your own one-page content studio with Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Monoton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.6 Figtree,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#3a0f2e 0%,#170812 55%,#0c0509 100%) fixed #0c0509;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:40px 18px 60px}
+.sign{text-align:center;font:400 clamp(40px,9vw,72px)/1 Monoton,Figtree,sans-serif;color:#ffd6ec;text-shadow:0 0 4px #fff,0 0 12px #ff4fa3,0 0 26px #ff4fa3,0 0 52px #d1007a}
+h1{text-align:center;font-size:clamp(28px,5vw,40px);font-weight:900;margin:18px 0 4px;line-height:1.1}
+h1 em{font-family:Fraunces,Georgia,serif;font-weight:600;color:#ff9fcf}
+.sub{text-align:center;color:#dcb0c8;font-weight:600;margin:0 0 22px}
+.tube{height:2px;max-width:420px;margin:0 auto 26px;background:#ff4fa3;box-shadow:0 0 10px #ff4fa3,0 0 22px #ff4fa3;border-radius:2px}
+.box{border:1px solid rgba(255,95,168,.55);border-radius:20px;padding:18px;background:rgba(255,255,255,.05);box-shadow:0 0 18px rgba(255,79,163,.25)}
+pre{white-space:pre-wrap;margin:0 0 14px;font:600 16px/1.6 Figtree,sans-serif;color:#fff}
+pre mark{background:#000;color:#ff9fcf;font-family:Fraunces,serif;font-style:italic;padding:0 4px}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:800 16px Figtree,sans-serif;border-radius:999px;padding:12px 22px;min-height:48px;text-decoration:none}
+.copy{background:#ff4fa3;color:#fff;box-shadow:0 0 16px #ff4fa3}
+.ghost{background:transparent;color:#ffd6ec;border:1px solid rgba(255,95,168,.6)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd6ec;outline-offset:3px}
+ol{padding-left:22px;margin:26px 0 0}
+ol li{margin-bottom:10px;font-weight:600}
+ol b{color:#ffd6ec}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.ok{color:#ff9fcf;font-weight:800;margin-left:6px}
+</style>
+</head>
+<body>
+<main>
+ <div class="sign">Reel Room</div>
+ <h1>Build your <em>own</em></h1>
+ <p class="sub">Paste this into Claude and fill in the parts in brackets.</p>
+ <div class="tube"></div>
+ <div class="box">
+<pre id="p">Build me a one-page content studio as an interactive web app. Give it six helpers that each do one job for every post idea I type: a strategist (the angle and who it is for), a hook tester (three opening lines to test), a scriptwriter (what I say, timed, with on-screen text), a director (a shot list I can tick off), an editor (cut notes, music mood, cover line) and a social manager (caption, hashtags, first comment). Add a teleprompter and a board that moves each post from Idea to Posted. Give it switchable looks, starting with neon pink and neon blue, and put my photos on the cards. Here are three of my past captions so it sounds like me: <mark>[paste 3 captions]</mark>. I post about <mark>[your niche]</mark>, <mark>[how often]</mark>. Keep everything on one page and save my posts in the browser.</pre>
+  <div class="row"><button class="copy" id="c">Copy the prompt</button><a class="btn ghost" href="./">Open the template</a><span class="ok" id="ok" role="status"></span></div>
+ </div>
+ <ol>
+  <li><b>Open a new Claude chat</b> and ask for an artifact, so you get a page you can use.</li>
+  <li><b>Paste the prompt</b> with your own captions and niche.</li>
+  <li><b>Ask for one change at a time</b> until it feels like yours.</li>
+ </ol>
+</main>
+<script>
+{
+const b=document.getElementById('c'),ok=document.getElementById('ok');
+b.addEventListener('click',()=>{const t=document.getElementById('p').textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{ok.textContent='Copied'}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('p'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Selected. Copy it now.'});
+ setTimeout(()=>ok.textContent='',2500)});
+}
+</script>
+</body>
+</html>
